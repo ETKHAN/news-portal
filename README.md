@@ -55,7 +55,7 @@ npm run dev
 [https://news-g04.vercel.app](https://news-g04.vercel.app)
 
 ## Video Demonstration
-Video link
+(video attached in gcr)
 
 ## AI Tools Used
 ChatGPT was used for guidance, debugging assistance and understanding Next.js concepts.
