@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <Container className="py-14">
-      <SectionHeading eyebrow="Who we are" title="About The Daily Chronicle" description="A simple, student-built publication experience focused on clear and accessible news." />
+      <SectionHeading as="h1" eyebrow="Who we are" title="About The Daily Chronicle" description="A simple, student-built publication experience focused on clear and accessible news." />
       <div className="max-w-3xl space-y-5 text-lg leading-8 text-slate-700">
         <p>The Daily Chronicle is a frontend news portal developed as part of CS4032 Web Programming. It brings stories from several categories into one clean, responsive reading experience.</p>
         <p>This assignment uses mock article data. It demonstrates routing, reusable components, server and client components, search, filtering, bookmarks and form validation without a backend or database.</p>

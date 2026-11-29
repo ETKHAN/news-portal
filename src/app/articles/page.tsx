@@ -14,7 +14,7 @@ export default async function ArticlesPage() {
 
   return (
     <Container className="py-14">
-      <SectionHeading eyebrow="The newsroom" title="All articles" description="Find a story by keyword, browse a category or change the publication order." />
+      <SectionHeading as="h1" eyebrow="The newsroom" title="All articles" description="Find a story by keyword, browse a category or change the publication order." />
       <SearchAndFilter articles={articles} />
     </Container>
   );
