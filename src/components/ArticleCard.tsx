@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Article } from "@/types/article";
 import CategoryBadge from "@/components/CategoryBadge";
+import BookmarkButton from "@/components/BookmarkButton";
 
 interface ArticleCardProps {
   article: Article;
@@ -23,6 +24,7 @@ export default function ArticleCard({ article, compact = false }: ArticleCardPro
       <div className="p-5">
         <div className="flex items-center justify-between gap-3">
           <CategoryBadge category={article.category} />
+          <BookmarkButton articleId={article.id} />
         </div>
         <Link href={`/articles/${article.id}`}>
           <h3 className={`mt-4 font-serif font-bold leading-snug text-slate-950 group-hover:text-amber-800 ${compact ? "text-lg" : "text-xl"}`}>

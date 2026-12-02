@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { BookmarkProvider } from "@/components/BookmarkProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,9 +16,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
-        <Header />
-        <main className="min-h-[65vh]">{children}</main>
-        <Footer />
+        <BookmarkProvider>
+          <Header />
+          <main className="min-h-[65vh]">{children}</main>
+          <Footer />
+        </BookmarkProvider>
       </body>
     </html>
   );

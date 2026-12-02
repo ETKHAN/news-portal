@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import CategoryBadge from "@/components/CategoryBadge";
+import BookmarkButton from "@/components/BookmarkButton";
 import ArticleGrid from "@/components/ArticleGrid";
 import { getArticleById, getArticles } from "@/lib/articles";
 
@@ -43,6 +44,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <p className="mt-5 text-lg leading-8 text-slate-600">{article.excerpt}</p>
         <div className="mt-5 flex items-center justify-between border-y border-slate-200 py-4 text-sm">
           <span className="font-semibold">{article.author}</span>
+          <BookmarkButton articleId={article.id} />
         </div>
         <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl bg-slate-100">
           <Image src={article.image} alt="" fill priority sizes="(max-width: 768px) 100vw, 800px" className="object-cover" />
