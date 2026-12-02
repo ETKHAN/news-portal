@@ -7,7 +7,7 @@ import ArticleGrid from "@/components/ArticleGrid";
 import { getArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: "Home | The Daily Chronicle" },
   description: "Discover the latest stories and editor's picks from The Daily Chronicle."
 };
 

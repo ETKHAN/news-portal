@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Daily Chronicle — News Portal
 
-## Getting Started
+![The Daily Chronicle Preview](docs/screenshot.png)
 
-First, run the development server:
+## Course Information
+- **Course:** CS4032 — Web Programming
+- **Assignment:** Assignment 03 — Fall 2026
 
+## Group Information
+- **Group:** G04
+- **Topic:** 50 — News Portal
+- **Section:** BCY-5A, BCY-5C
+
+## Members
+1. Etizaz Ali — 24i-2118
+2. M. Huzaifah Durrani — 24i-2107
+3. Abdul Moiz — 24i-2006
+
+## Project Description
+The Daily Chronicle is a modern news portal built using Next.js, React, TypeScript and Tailwind CSS.
+It allows users to explore news articles, search and filter by category, read detailed articles, and manage bookmarked stories.
+
+## Technologies
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+
+## How to Run
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Available Routes
+- `/` — Home (hero section, featured top story, and latest stories)
+- `/articles` — All articles with keyword search, category filter, and date sorting
+- `/articles/[id]` — Dynamic article detail page with related stories and bookmark toggle (`notFound()` on unknown IDs)
+- `/bookmarks` — Saved reading list persisted in `localStorage`
+- `/about` — About The Daily Chronicle and project overview
+- `/contact` — Demo contact form with controlled inputs and client-side validation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Contributions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Member | Roll Number | Contribution |
+|---|---|---|
+| Etizaz Ali | 24i-2118 | Root layout & metadata (`layout.tsx`, `globals.css`), shared navigation & UI shell (`Header`, `Footer`, `Container`, `SectionHeading`, `CategoryBadge`), Home (`/`), About (`/about`) |
+| M. Huzaifah Durrani | 24i-2107 | Mock dataset & types (`types/article.ts`, `data/articles.ts`, `lib/articles.ts`), cards & grid (`ArticleCard`, `ArticleGrid`), search/filter/sort (`SearchAndFilter`, `/articles`), article detail, loading skeleton & 404 (`/articles/[id]`, `loading.tsx`, `not-found.tsx`) |
+| Abdul Moiz | 24i-2006 | Bookmarks state & persistence (`BookmarkProvider`, `BookmarkButton`, `BookmarkList`, `EmptyState`, `/bookmarks`), contact form validation (`ContactForm`, `/contact`), Vercel deployment & README updates |
 
-## Learn More
+## Repository
+[https://github.com/ETKHAN/news-portal](https://github.com/ETKHAN/news-portal)
 
-To learn more about Next.js, take a look at the following resources:
+## Live Deployment
+[https://news-g04.vercel.app](https://news-g04.vercel.app)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Video Demonstration
+Video link
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI Tools Used
+ChatGPT was used for guidance, debugging assistance and understanding Next.js concepts.

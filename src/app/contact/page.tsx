@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <Container className="py-14">
-      <SectionHeading eyebrow="Get in touch" title="Contact the newsroom" description="Have feedback or a story suggestion? Send us a message using this demo form." />
+      <SectionHeading as="h1" eyebrow="Get in touch" title="Contact the newsroom" description="Have feedback or a story suggestion? Send us a message using this demo form." />
       <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-4 text-slate-600">
           <h2 className="font-serif text-2xl font-bold text-slate-950">We would like to hear from you.</h2>

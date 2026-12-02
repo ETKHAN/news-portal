@@ -14,7 +14,7 @@ export default async function BookmarksPage() {
 
   return (
     <Container className="py-14">
-      <SectionHeading eyebrow="Your reading list" title="Bookmarked articles" description="Stories you saved for later on this device." />
+      <SectionHeading as="h1" eyebrow="Your reading list" title="Bookmarked articles" description="Stories you saved for later on this device." />
       <BookmarkList articles={articles} />
     </Container>
   );
