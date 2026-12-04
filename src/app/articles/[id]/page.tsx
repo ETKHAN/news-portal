@@ -12,11 +12,6 @@ interface ArticlePageProps {
   params: Promise<{ id: string }>;
 }
 
-export async function generateStaticParams() {
-  const articles = await getArticles();
-  return articles.map((article) => ({ id: article.id }));
-}
-
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { id } = await params;
   const article = await getArticleById(id);
@@ -29,8 +24,8 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   const article = await getArticleById(id);
   if (!article) notFound();
 
-  const articles = await getArticles();
-  const related = articles.filter((item) => item.category === article.category && item.id !== article.id).slice(0, 3);
+  const { articles } = await getArticles({ category: article.category, limit: 4 });
+  const related = articles.filter((item) => item.id !== article.id).slice(0, 3);
 
   return (
     <Container className="py-12">
@@ -52,6 +47,9 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <div className="mt-9">
           {article.content.map((paragraph, index) => <p key={index} className="mb-5 text-lg leading-8 text-slate-700">{paragraph}</p>)}
         </div>
+        {article.tags && article.tags.length > 0 && (
+          <p className="mt-6 text-sm text-slate-500">Tags: {article.tags.map((tag) => `#${tag}`).join(" ")}</p>
+        )}
       </article>
 
       {related.length > 0 && (

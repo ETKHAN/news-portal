@@ -4,6 +4,7 @@ import Image from "next/image";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import ArticleGrid from "@/components/ArticleGrid";
+import EmptyState from "@/components/EmptyState";
 import { getArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const articles = await getArticles();
+  const { articles } = await getArticles({ limit: 7 });
   const featured = articles.find((article) => article.featured) ?? articles[0];
-  const latest = articles.filter((article) => article.id !== featured.id).slice(0, 6);
+  const latest = featured ? articles.filter((article) => article.id !== featured.id).slice(0, 6) : [];
 
   return (
     <>
@@ -27,6 +28,9 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {!featured ? (
+        <Container className="py-14"><EmptyState title="No articles yet" message="Run the seed script or ask an admin to publish the first story." /></Container>
+      ) : (<>
       <Container className="py-14">
         <SectionHeading eyebrow="Editor's pick" title="Top story" />
         <article className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white md:grid-cols-2">
@@ -49,6 +53,7 @@ export default async function HomePage() {
         </div>
         <ArticleGrid articles={latest} />
       </Container>
+      </>)}
     </>
   );
 }

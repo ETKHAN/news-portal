@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BookmarksPage() {
-  const articles = await getArticles();
+  const { articles } = await getArticles({ limit: 50 });
 
   return (
     <Container className="py-14">

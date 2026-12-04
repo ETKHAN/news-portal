@@ -1,12 +1,3 @@
-export type ArticleCategory =
-  | "World"
-  | "Pakistan"
-  | "Technology"
-  | "Business"
-  | "Science"
-  | "Sports"
-  | "Culture";
-
 export interface Article {
   id: string;
   title: string;
