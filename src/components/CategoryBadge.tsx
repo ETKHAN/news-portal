@@ -1,7 +1,5 @@
-import type { ArticleCategory } from "@/types/article";
-
 interface CategoryBadgeProps {
-  category: ArticleCategory;
+  category: string;
 }
 
 export default function CategoryBadge({ category }: CategoryBadgeProps) {

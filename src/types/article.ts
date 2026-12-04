@@ -12,10 +12,12 @@ export interface Article {
   title: string;
   excerpt: string;
   content: string[];
-  category: ArticleCategory;
+  category: string;
+  categoryId?: string;
   author: string;
   publishedAt: string;
   readTime: number;
   image: string;
   featured?: boolean;
+  tags?: string[];
 }
