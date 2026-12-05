@@ -119,3 +119,51 @@ export async function deleteArticle(id: string) {
   await prisma.article.delete({ where: { id } }); // bookmarks are removed by onDelete: Cascade
 }
 
+// ---- Bookmarks (always scoped to the logged-in user) ----
+
+export async function getBookmarkIds(userId: string) {
+  const rows = await prisma.bookmark.findMany({ where: { userId }, select: { articleId: true } });
+  return rows.map((r) => r.articleId);
+}
+
+export async function getBookmarks(userId: string) {
+  const rows = await prisma.bookmark.findMany({
+    where: { userId },
+    include: { article: { include } },
+    orderBy: { createdAt: "desc" }
+  });
+  return rows.map((r) => ({ id: r.id, createdAt: r.createdAt, article: toArticle(r.article) }));
+}
+
+// Returns the bookmark only if it belongs to the user: 404 if missing, 403 if someone else's.
+export async function getOwnBookmark(userId: string, id: string) {
+  if (!isObjectId(id)) throw new HttpError(404, "Bookmark not found");
+  const bookmark = await prisma.bookmark.findUnique({ where: { id }, include: { article: { include } } });
+  if (!bookmark) throw new HttpError(404, "Bookmark not found");
+  if (bookmark.userId !== userId) throw new HttpError(403, "This bookmark belongs to another user");
+  return { id: bookmark.id, createdAt: bookmark.createdAt, article: toArticle(bookmark.article) };
+}
+
+export async function addBookmark(userId: string, articleId: string) {
+  if (!isObjectId(articleId) || !(await prisma.article.findUnique({ where: { id: articleId }, select: { id: true } }))) {
+    throw new HttpError(404, "Article not found");
+  }
+  const where = { userId_articleId: { userId, articleId } };
+  const existing = await prisma.bookmark.findUnique({ where });
+  if (existing) return { id: existing.id, created: false };
+  const bookmark = await prisma.bookmark.create({ data: { userId, articleId } });
+  return { id: bookmark.id, created: true };
+}
+
+export async function removeBookmark(userId: string, id: string) {
+  await getOwnBookmark(userId, id); // ownership check
+  await prisma.bookmark.delete({ where: { id } });
+}
+
+export async function toggleBookmark(userId: string, articleId: string) {
+  const existing = isObjectId(articleId)
+    ? await prisma.bookmark.findUnique({ where: { userId_articleId: { userId, articleId } } })
+    : null;
+  if (existing) await prisma.bookmark.delete({ where: { id: existing.id } });
+  else await addBookmark(userId, articleId);
+}
