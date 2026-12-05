@@ -7,7 +7,7 @@ export default function Footer() {
       <Container className="flex flex-col justify-between gap-5 sm:flex-row">
         <div>
           <p className="font-serif text-xl font-bold text-white">The Daily Chronicle.</p>
-          <p className="mt-2 text-sm text-slate-400">A student-built frontend news portal.</p>
+          <p className="mt-2 text-sm text-slate-400">A student-built news portal.</p>
         </div>
         <div className="flex gap-5 text-sm">
           <Link href="/articles" className="hover:text-white">Articles</Link>

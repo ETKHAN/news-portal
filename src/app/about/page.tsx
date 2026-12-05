@@ -13,11 +13,11 @@ export default function AboutPage() {
       <SectionHeading as="h1" eyebrow="Who we are" title="About The Daily Chronicle" description="A simple, student-built publication experience focused on clear and accessible news." />
       <div className="max-w-3xl space-y-5 text-lg leading-8 text-slate-700">
         <p>The Daily Chronicle is a frontend news portal developed as part of CS4032 Web Programming. It brings stories from several categories into one clean, responsive reading experience.</p>
-        <p>This assignment uses mock article data. It demonstrates routing, reusable components, server and client components, search, filtering, bookmarks and form validation without a backend or database.</p>
+        <p>The portal is a full-stack Next.js application. Articles, categories and bookmarks are stored in MongoDB through Prisma, readers can register and log in, and administrators manage the articles.</p>
         <p>Our goal is to keep the interface easy to navigate and the codebase organized so that future features can be added without rebuilding the foundation.</p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        {[["15+", "Mock articles"], ["6", "Application routes"], ["0", "Backend dependencies"]].map(([value, label]) => (
+        {[["15+", "Seeded articles"], ["2", "User roles"], ["MongoDB", "Database"]].map(([value, label]) => (
           <div key={label} className="rounded-2xl border border-slate-200 bg-white p-6">
             <p className="font-serif text-3xl font-bold text-amber-800">{value}</p>
             <p className="mt-1 text-sm text-slate-600">{label}</p>

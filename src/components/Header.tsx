@@ -1,14 +1,20 @@
 import Link from "next/link";
 import Container from "@/components/Container";
+import { auth } from "@/auth";
+import { logoutAction } from "@/app/actions/auth";
 
-export default function Header() {
+export default async function Header() {
+  const session = await auth();
+  const user = session?.user;
   const links = [
     { href: "/", label: "Home" },
     { href: "/articles", label: "Articles" },
-    { href: "/bookmarks", label: "Bookmarks" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" }
   ];
+  if (user) links.push({ href: "/dashboard", label: "Bookmarks" });
+  if (user?.role === "ADMIN") links.push({ href: "/admin", label: "Admin" });
+  if (!user) links.push({ href: "/login", label: "Login" }, { href: "/register", label: "Register" });
 
   return (
     <header className="border-b border-slate-200 bg-white">
@@ -22,6 +28,11 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          {user && (
+            <form action={logoutAction}>
+              <button type="submit" className="transition hover:text-amber-700">Logout ({user.name})</button>
+            </form>
+          )}
         </nav>
       </Container>
     </header>
