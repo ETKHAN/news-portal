@@ -113,7 +113,7 @@ src/app/actions Server Actions
 - **Vercel deployment (+3):** Deployed on Vercel with hosted MongoDB Atlas (`news-portal-fullstack.vercel.app`).
 
 ## Video Demonstration
-Pending recording.
+Uploaded on Google Classroom (GCR).
 
 ## AI Tools Used
 ChatGPT was used for guidance, debugging assistance and understanding Next.js concepts (Assignment 03). Claude was used to generate the prisma schema, and README files, and a couple of UI components.
