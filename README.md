@@ -100,13 +100,17 @@ src/app/actions Server Actions
 |---|---|---|
 | Etizaz Ali | 24i-2118 | Root layout & metadata (`layout.tsx`, `globals.css`), shared navigation & UI shell (`Header`, `Footer`, `Container`, `SectionHeading`, `CategoryBadge`), Home (`/`), About (`/about`), Prisma schema & seed (`prisma/schema.prisma`, `prisma/seed.ts`), Authentication & proxy (`src/auth.ts`, `src/auth.config.ts`, `src/proxy.ts`, `/login`, `/register`) |
 | M. Huzaifah Durrani | 24i-2107 | Article types & cards (`types/article.ts`, `ArticleCard`, `ArticleGrid`), search/filter (`SearchAndFilter`, `/articles`), article detail, loading skeleton & 404 (`/articles/[id]`, `loading.tsx`, `not-found.tsx`), Articles & Categories API routes (`src/app/api/articles/*`, `src/app/api/categories`), Server Actions & data access (`src/lib/articles.ts`, `src/app/actions/articles.ts`), Admin dashboard & article forms (`/admin`, `ArticleForm`) |
-| Abdul Moiz | 24i-2006 | Bookmarks UI (`BookmarkButton`, `BookmarkProvider`, `EmptyState`, `/dashboard`), contact form validation (`ContactForm`, `/contact`), Bookmarks API & ownership checks (`src/app/api/bookmarks/*`, `src/app/actions/bookmarks.ts`), Cloudinary image upload (`src/app/api/upload`), ERD & README updates |
+| Abdul Moiz | 24i-2006 | Bookmarks UI (`BookmarkButton`, `BookmarkProvider`, `EmptyState`, `/dashboard`), contact form validation (`ContactForm`, `/contact`), Bookmarks API & ownership checks (`src/app/api/bookmarks/*`, `src/app/actions/bookmarks.ts`), Cloudinary image upload (`src/app/api/upload`), Vercel deployment, ERD & README updates |
 
 ## Repository
 [https://github.com/ETKHAN/news-portal](https://github.com/ETKHAN/news-portal)
 
 ## Live Deployment
-Pending final deployment.
+[https://news-portal-fullstack.vercel.app](https://news-portal-fullstack.vercel.app)
+
+## Bonus Features Implemented
+- **Image upload (+2):** Admin article creation/editing supports Cloudinary image uploads via `POST /api/upload` and `ArticleForm`.
+- **Vercel deployment (+3):** Deployed on Vercel with hosted MongoDB Atlas (`news-portal-fullstack.vercel.app`).
 
 ## Video Demonstration
 Pending recording.
