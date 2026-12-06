@@ -70,10 +70,11 @@ JSON errors always look like `{ "error": "message" }`. Statuses: 200/201 success
 | Method | Path | Auth | Role | Body / Query | Response |
 |---|---|---|---|---|---|
 | GET | `/api/articles` | No | - | `?q=&category=Technology&sort=newest\|oldest&page=1&limit=10` | 200 `{ data, total, page, pages }` |
-| POST | `/api/articles` | Yes | ADMIN | `{ title, excerpt, content, categoryId, featured?, tags? }` | 201 article |
+| POST | `/api/articles` | Yes | ADMIN | `{ title, excerpt, content, categoryId, image?, featured?, tags? }` | 201 article |
 | GET | `/api/articles/:id` | No | - | - | 200 article / 404 |
 | PUT | `/api/articles/:id` | Yes | ADMIN | same as POST | 200 article / 404 |
 | DELETE | `/api/articles/:id` | Yes | ADMIN | - | 200 `{ message }` / 404 |
+| POST | `/api/upload` | Yes | ADMIN | `multipart/form-data` (`file`) | 201 `{ url }` (Cloudinary) / 400 |
 | GET | `/api/categories` | No | - | - | 200 category list |
 | GET | `/api/bookmarks` | Yes | USER, ADMIN | - | 200 own bookmarks only |
 | POST | `/api/bookmarks` | Yes | USER, ADMIN | `{ articleId }` | 201 `{ id }` (200 if already saved) |
@@ -99,7 +100,7 @@ src/app/actions Server Actions
 |---|---|---|
 | Etizaz Ali | 24i-2118 | Root layout & metadata (`layout.tsx`, `globals.css`), shared navigation & UI shell (`Header`, `Footer`, `Container`, `SectionHeading`, `CategoryBadge`), Home (`/`), About (`/about`), Prisma schema & seed (`prisma/schema.prisma`, `prisma/seed.ts`), Authentication & proxy (`src/auth.ts`, `src/auth.config.ts`, `src/proxy.ts`, `/login`, `/register`) |
 | M. Huzaifah Durrani | 24i-2107 | Article types & cards (`types/article.ts`, `ArticleCard`, `ArticleGrid`), search/filter (`SearchAndFilter`, `/articles`), article detail, loading skeleton & 404 (`/articles/[id]`, `loading.tsx`, `not-found.tsx`), Articles & Categories API routes (`src/app/api/articles/*`, `src/app/api/categories`), Server Actions & data access (`src/lib/articles.ts`, `src/app/actions/articles.ts`), Admin dashboard & article forms (`/admin`, `ArticleForm`) |
-| Abdul Moiz | 24i-2006 | Bookmarks UI (`BookmarkButton`, `BookmarkProvider`, `EmptyState`, `/dashboard`), contact form validation (`ContactForm`, `/contact`), Bookmarks API & ownership checks (`src/app/api/bookmarks/*`, `src/app/actions/bookmarks.ts`), ERD & README updates |
+| Abdul Moiz | 24i-2006 | Bookmarks UI (`BookmarkButton`, `BookmarkProvider`, `EmptyState`, `/dashboard`), contact form validation (`ContactForm`, `/contact`), Bookmarks API & ownership checks (`src/app/api/bookmarks/*`, `src/app/actions/bookmarks.ts`), Cloudinary image upload (`src/app/api/upload`), ERD & README updates |
 
 ## Repository
 [https://github.com/ETKHAN/news-portal](https://github.com/ETKHAN/news-portal)
